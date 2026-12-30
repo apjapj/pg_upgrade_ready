@@ -2,6 +2,8 @@
 
 **What will break when I upgrade?**
 
+![Terminal output of pg_upgrade_ready on PostgreSQL 17 checking an upgrade to 18: a regproc column blocks pg_upgrade, checksums and an extension update need review, and the ALTER statements to run first are printed.](https://github.com/apjapj/pg_incident_watch/raw/main/images/pg_upgrade_ready.png)
+
 A catalog pre-check for a PostgreSQL major upgrade, in pure SQL. It reads the catalog of the cluster
 you are on and lists what `pg_upgrade` will refuse, what needs a look, and what it cannot see. It
 never runs `pg_upgrade`, never connects to the target cluster and never changes anything.
