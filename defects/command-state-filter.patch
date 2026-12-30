@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2576,7 +2576,7 @@
+            (regexp_match(u.act,
+                '^((?:(?:ALTER (?:TABLE|DATABASE|ROLE|TABLESPACE|EXTENSION|FUNCTION|PROCEDURE)|REINDEX (?:INDEX|TABLE|DATABASE)|REFRESH MATERIALIZED VIEW|ANALYZE) [^;]*;\s*)+)'))[1] AS lead
+       FROM @extschema@.upgrade_ready(p_target_major) u
+-     WHERE u.state IN ('blocking', 'review')
++     WHERE u.state IN ('blocking', 'review', 'not established')
+ ),
+ statements AS (
+     SELECT f.*,

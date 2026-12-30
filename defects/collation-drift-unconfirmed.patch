@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1700,7 +1700,7 @@
+            'the version refresh is metadata only; the REINDEX is a full rebuild of each dependent index',
+            'refreshing the version without the REINDEX hides the warning and leaves a misordered index'
+       FROM coll_versions v CROSS JOIN params p
+-     WHERE p.valid AND v.established AND v.actual IS DISTINCT FROM v.recorded
++     WHERE p.valid AND v.actual IS DISTINCT FROM v.recorded
+     UNION ALL
+     SELECT 'collation version drift', v.object, 'not established',
+            format('%s: %s', CASE v.scope WHEN 'collation' THEN 'collation ' || v.object ELSE v.object END, v.reason),

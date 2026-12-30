@@ -1,0 +1,6 @@
+id=family-drop-flag
+class=regression
+found=2026-12-28 family links
+fixed=0.1.0
+test=test/10_family_md5.sql
+detail=pg_index_waste's drop wording is used only when it calls the index a drop candidate.

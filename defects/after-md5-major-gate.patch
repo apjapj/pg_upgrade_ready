@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2220,7 +2220,7 @@
+ ),
+ md5_roles AS (
+     SELECT * FROM @extschema@.upgrade_ready_md5_roles()
+-     WHERE (SELECT p.cur_major >= 18 FROM params p)
++     WHERE true
+ ),
+ -- The Unicode version each PostgreSQL major bundles (src/include/common/unicode_version.h). The
+ -- same table as the before report; pg_upgrade compares Unicode only from a 17 or later source.

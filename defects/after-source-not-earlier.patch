@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2184,7 +2184,7 @@
+            p_source_major AS source_major,
+            (p_source_major IS NOT NULL
+             AND p_source_major >= 9
+-            AND p_source_major < current_setting('server_version_num')::integer / 10000) AS source_ok
++            ) AS source_ok
+ ),
+ other_db AS (
+     SELECT count(*)::bigint AS n

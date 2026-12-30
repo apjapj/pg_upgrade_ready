@@ -1,0 +1,6 @@
+id=stats-unreadable-counted-clear
+class=regression
+found=2026-12-29 planner statistics
+fixed=0.1.0
+test=test/13_planner_statistics.sql
+detail=Tables the caller cannot read are a not-established row, never a silent clear.

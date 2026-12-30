@@ -1,0 +1,6 @@
+id=attver-dropped-column
+class=regression
+found=2026-12-30 column options
+fixed=0.2.0
+test=test/14_column_options.sql
+detail=pg_upgrade does not restore the options of a dropped column; counting it reports a failure that cannot happen.

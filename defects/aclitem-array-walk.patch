@@ -1,0 +1,12 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -656,9 +656,6 @@
+         SELECT x.check_key, t.oid FROM pg_catalog.pg_type t, x
+          WHERE t.typbasetype = x.oid AND t.typtype = 'd'
+         UNION ALL
+-        SELECT x.check_key, t.oid FROM pg_catalog.pg_type t, x
+-         WHERE t.typelem = x.oid AND t.typtype = 'b'
+-        UNION ALL
+         SELECT x.check_key, t.oid
+           FROM pg_catalog.pg_type t, pg_catalog.pg_class c, pg_catalog.pg_attribute a, x
+          WHERE t.typtype = 'c' AND t.oid = c.reltype AND c.oid = a.attrelid

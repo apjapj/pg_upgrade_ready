@@ -1,0 +1,6 @@
+# Test-only stand-in for pg_index_waste: the index_waste() reader pg_upgrade_ready's optional family
+# link calls, answering from a table the test fills. CI installs it from test/fixtures; never released.
+comment = 'test stand-in for pg_index_waste'
+default_version = '0.1.0'
+relocatable = false
+trusted = false

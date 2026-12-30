@@ -1,0 +1,6 @@
+id=removed-text-body-extension-member
+class=regression
+found=2026-12-30 removed items
+fixed=0.3.0
+test=test/15_removed_items.sql
+detail=Extension member functions come back from the extension scripts; the text-body scan flagged this extension's own report function, whose body names every removed function.

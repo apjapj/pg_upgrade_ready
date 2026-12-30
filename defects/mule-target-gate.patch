@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1761,7 +1761,7 @@
+            'a dump and restore of the database, with an encoding conversion',
+            'characters without a UTF8 mapping need a decision before the restore'
+       FROM db_locales l CROSS JOIN params p
+-     WHERE p.valid AND p.target_major >= 19 AND l.encoding_name = 'MULE_INTERNAL'
++     WHERE p.valid AND p.target_major >= 20 AND l.encoding_name = 'MULE_INTERNAL'
+     UNION ALL
+     SELECT 'locale and encoding', 'target locales', 'not established',
+            format('the target host must provide every locale these databases use; the target''s locales, ICU and encodings are not visible from this catalog, and pg_upgrade --check stops before it copies the old template0 locale; in use: %s',

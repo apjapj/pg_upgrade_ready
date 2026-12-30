@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1955,7 +1955,7 @@
+            'certain', 'none', 'none',
+            'a column created or altered after this report on a release of 2026-11-12 or later gets pg_attver; run the report again before the upgrade'
+       FROM params p CROSS JOIN attver_summary s CROSS JOIN other_db od
+-     WHERE p.valid AND s.n_columns = 0 AND od.n = 0 AND NOT EXISTS (SELECT 1 FROM unknown_column_options)
++     WHERE p.valid AND s.n_columns = 0 AND NOT EXISTS (SELECT 1 FROM unknown_column_options)
+     UNION ALL
+     SELECT 'column options and target minor release',
+            format('%s other connectable database%s', od.n, CASE WHEN od.n = 1 THEN '' ELSE 's' END),

@@ -1,0 +1,6 @@
+id=stats-empty-table-listed
+class=regression
+found=2026-12-29 planner statistics
+fixed=0.1.0
+test=test/13_planner_statistics.sql
+detail=A table analysed and known to be empty records no column statistics and is not listed.

@@ -1,0 +1,6 @@
+id=stats-target18-carries-extended
+class=regression
+found=2026-12-29 planner statistics
+fixed=0.1.0
+test=test/13_planner_statistics.sql
+detail=Before an upgrade to 18, each extended statistics object is review: pg_upgrade 18 does not carry its data.

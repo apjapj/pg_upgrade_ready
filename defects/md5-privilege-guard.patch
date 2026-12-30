@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -222,7 +222,7 @@
+ SET search_path = pg_catalog, pg_temp
+ AS $fn$
+ BEGIN
+-    IF NOT pg_catalog.has_table_privilege('pg_catalog.pg_authid', 'SELECT') THEN
++    IF false THEN
+         rolname := NULL;
+         established := false;
+         reason := 'pg_authid is readable only by a superuser; the caller cannot see which roles store an md5 password';

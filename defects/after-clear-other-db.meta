@@ -1,0 +1,6 @@
+id=after-clear-other-db
+class=regression
+found=2026-12-28 after report
+fixed=0.1.0
+test=test/11_after.sql
+detail=The after report's invalid-index check is clear only when no other connectable database exists.

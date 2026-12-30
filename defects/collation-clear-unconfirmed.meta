@@ -1,0 +1,6 @@
+id=collation-clear-unconfirmed
+class=regression
+found=2026-12-28 stage 2 extension, collation and locale checks
+fixed=0.1.0
+test=test/07_extension_collation_locale.sql
+detail=The collation check may say clear only when every recorded version is confirmed by the library.

@@ -1,0 +1,5 @@
+# Majors the recorded defects run on (ci/in-container.sh). The data type and NOT NULL checks only
+# run for some source majors: aclitem needs a 14 or 15 source, NOT NULL a 17 or earlier source, and
+# a 19 source has no valid target yet. 15 covers all three; 17 covers the NOT NULL and composite rows
+# on a source with the newer catalogs.
+15 17

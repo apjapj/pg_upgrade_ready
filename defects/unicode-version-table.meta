@@ -1,0 +1,7 @@
+id=unicode-version-table
+class=regression
+found=2026-12-28 stage 2 Unicode and control-data rows
+fixed=0.1.0
+test=test/08_unicode_control.sql
+detail=The bundled Unicode version per major is 17: 15.1, 18: 16.0, 19: 17.0; a 17 to 18 upgrade changes Unicode.
+majors=17

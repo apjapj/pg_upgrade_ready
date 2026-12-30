@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -298,7 +298,7 @@
+        AND n.nspname NOT LIKE 'pg_toast%'
+        AND n.nspname NOT LIKE 'pg_temp%'
+        AND NOT pg_catalog.has_table_privilege(c.oid, 'SELECT');
+-    IF v_hidden OPERATOR(pg_catalog.>) 0 THEN
++    IF false THEN
+         kind := 'table'; nspname := NULL; relname := NULL; relkind := NULL; stxnspname := NULL; stxname := NULL; relpages := NULL;
+         established := false;
+         reason := pg_catalog.format('%s table%s in this database cannot be read by this role, and pg_statistic shows only columns the caller may read (pg_stats)',

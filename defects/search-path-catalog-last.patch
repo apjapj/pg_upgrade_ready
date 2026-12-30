@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -447,7 +447,7 @@
+ LANGUAGE sql
+ STABLE
+ SECURITY INVOKER
+-SET search_path = pg_catalog, pg_temp
++SET search_path = @extschema@, pg_catalog, pg_temp
+ -- The catalog query is small, but its estimated cost passes jit_above_cost; on a server with JIT
+ -- on, compiling it took about four seconds of a four-second run on PostgreSQL 14. Off for this call.
+ SET jit = off

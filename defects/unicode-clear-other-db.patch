@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1806,7 +1806,7 @@
+            format('scope=current_database; source_unicode=%s target_unicode=%s unicode_objects=none_in_current_database', u.source_unicode, u.target_unicode),
+            'certain', 'none', 'none', 'the check is database-scoped; no other database with datallowconn true exists in pg_database'
+       FROM unicode_pair u CROSS JOIN params p CROSS JOIN other_db od
+-     WHERE p.valid AND od.n = 0 AND NOT EXISTS (SELECT 1 FROM unicode_objects)
++     WHERE p.valid AND NOT EXISTS (SELECT 1 FROM unicode_objects)
+     UNION ALL
+     SELECT 'Unicode-sensitive objects',
+            format('%s other connectable database%s', od.n, CASE WHEN od.n = 1 THEN '' ELSE 's' END),

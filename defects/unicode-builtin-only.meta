@@ -1,0 +1,7 @@
+id=unicode-builtin-only
+class=regression
+found=2026-12-28 stage 2 Unicode and control-data rows
+fixed=0.1.0
+test=test/08_unicode_control.sql
+detail=Only builtin C.UTF-8 and PG_UNICODE_FAST collations make lower(), upper() and the regex operators Unicode-dependent; a builtin C collation does not.
+majors=17

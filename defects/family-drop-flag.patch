@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2718,7 +2718,7 @@
+                 IF w IS NULL OR w.kind IS NULL THEN
+                     reading := 'read';
+                     detail := 'pg_index_waste has no finding for this index; rebuild it';
+-                ELSIF w.drop_candidate THEN
++                ELSIF w.kind IS NOT NULL THEN
+                     reading := 'read';
+                     detail := format('pg_index_waste calls it %s (certainty %s) and a drop candidate; if nothing needs it, dropping it with index_waste_command() replaces the rebuild', w.kind, w.certainty);
+                 ELSE

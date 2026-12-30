@@ -1,0 +1,6 @@
+id=command-quote-guard
+class=regression
+found=2026-12-28 stage 3 command
+fixed=0.1.0
+test=test/09_command.sql
+detail=A statement cut short by a semicolon inside a quoted identifier is withheld, never printed broken.

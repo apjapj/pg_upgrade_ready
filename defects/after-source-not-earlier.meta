@@ -1,0 +1,6 @@
+id=after-source-not-earlier
+class=regression
+found=2026-12-28 after report
+fixed=0.1.0
+test=test/11_after.sql
+detail=A stated source major that is not earlier than this server is refused, never compared.

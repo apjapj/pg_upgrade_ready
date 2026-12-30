@@ -1,0 +1,6 @@
+id=md5-privilege-guard
+class=regression
+found=2026-12-28 family links
+fixed=0.1.0
+test=test/10_family_md5.sql
+detail=A caller who cannot read pg_authid gets a not-established md5 row, not an error.
