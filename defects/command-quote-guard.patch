@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -1455,7 +1455,6 @@ statements AS (
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2583,7 +2583,6 @@
             -- A quoted identifier or literal holding a semicolon would cut the statement short;
             -- an odd number of quotes shows that, and the statement is then withheld.
             CASE WHEN f.lead IS NOT NULL

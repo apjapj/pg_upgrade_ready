@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -1157,7 +1157,7 @@ rows AS (
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1735,7 +1735,7 @@
             'certain', 'none', 'none', 'source side only; the target libraries row above stays not established'
        FROM params p CROSS JOIN other_db od
       WHERE p.valid AND od.n = 0

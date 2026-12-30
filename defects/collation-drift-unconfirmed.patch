@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -1122,7 +1122,7 @@ rows AS (
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1700,7 +1700,7 @@
             'the version refresh is metadata only; the REINDEX is a full rebuild of each dependent index',
             'refreshing the version without the REINDEX hides the warning and leaves a misordered index'
        FROM coll_versions v CROSS JOIN params p

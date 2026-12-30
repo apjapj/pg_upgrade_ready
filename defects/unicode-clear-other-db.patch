@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -1310,7 +1310,7 @@ rows AS (
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1806,7 +1806,7 @@
             format('scope=current_database; source_unicode=%s target_unicode=%s unicode_objects=none_in_current_database', u.source_unicode, u.target_unicode),
             'certain', 'none', 'none', 'the check is database-scoped; no other database with datallowconn true exists in pg_database'
        FROM unicode_pair u CROSS JOIN params p CROSS JOIN other_db od

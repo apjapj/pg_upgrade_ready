@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -253,7 +253,7 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -366,7 +366,7 @@
  WITH collations(collid) AS (
      SELECT co.oid FROM pg_catalog.pg_collation co
       WHERE co.collprovider = 'b'

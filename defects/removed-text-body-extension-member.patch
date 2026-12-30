@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1132,8 +1132,6 @@
+      WHERE p.prosqlbody IS NULL
+        AND l.lanname IN ('sql', 'plpgsql')
+        AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_temp%'
+-       AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_depend d
+-                        WHERE d.classid = 'pg_catalog.pg_proc'::regclass AND d.objid = p.oid AND d.deptype = 'e')
+      GROUP BY 1, 2
+ ),
+ removed_extensions AS (

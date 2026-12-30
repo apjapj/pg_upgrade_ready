@@ -10,7 +10,7 @@ SELECT plan(32);
 -- ---------------------------------------------------------------- invalid target shapes
 SELECT is(
     (SELECT count(*) FROM upgrade_ready(NULL)),
-    21::bigint,
+    25::bigint,
     'a NULL target returns one not-established row per check'
 );
 SELECT is(
@@ -27,7 +27,7 @@ SELECT ok(
 );
 SELECT is(
     (SELECT count(*) FROM upgrade_ready(20)),
-    21::bigint,
+    25::bigint,
     'a target above the supported range returns one not-established row per check'
 );
 

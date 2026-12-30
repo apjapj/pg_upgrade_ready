@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -967,7 +967,7 @@
+ removed_hit AS (
+     SELECT ri.kind, ri.item, ri.removed_in, ri.replacement
+       FROM removed_items ri CROSS JOIN params p
+-     WHERE p.valid AND ri.removed_in > p.cur_major AND ri.removed_in <= p.target_major
++     WHERE p.valid AND ri.removed_in > p.cur_major
+ ),
+ removed_setting_stored AS (
+     SELECT CASE WHEN s.setdatabase = 0 THEN format('role %I', r.rolname)

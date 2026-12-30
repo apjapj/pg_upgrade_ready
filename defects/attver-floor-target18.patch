@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -875,7 +875,7 @@
+ attver_floor AS (
+     SELECT CASE p.target_major
+                WHEN 15 THEN '15.20' WHEN 16 THEN '16.16' WHEN 17 THEN '17.12'
+-               WHEN 18 THEN '18.7' WHEN 19 THEN '19.0'
++               WHEN 18 THEN '18.6' WHEN 19 THEN '19.0'
+            END AS release
+       FROM params p
+ ),

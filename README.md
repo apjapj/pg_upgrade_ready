@@ -101,6 +101,21 @@ The checks:
 - md5 passwords (18 or later);
 - planner statistics the upgrade does not carry: none up to 17, the data of `CREATE STATISTICS`
   objects on 18, everything from 19 (measured with real `pg_upgrade` runs);
+- column options the new server must accept: the PostgreSQL releases of 2026-11-12 (14.25, 15.20,
+  16.16, 17.12, 18.7 and 19.0) store an internal column option, `pg_attver`, and a new server older
+  than those releases rejects it while `pg_upgrade` restores the schema, after `pg_upgrade --check`
+  has passed. The row names the oldest release of the target major that accepts it. Column options
+  that no released PostgreSQL knows (written by a different build) get a row each;
+- what a newer major removed (measured with real `pg_upgrade` runs, where `pg_upgrade --check`
+  passes and the schema restore stops): settings stored on roles, databases, roles in a database or
+  functions and procedures (`blocking`, with the `RESET` statement), and settings in configuration
+  files (`review`: a new server started with that file refuses to start); views, defaults,
+  constraints, index expressions, policies, triggers, statistics, partition keys, aggregates,
+  operators and SQL-standard function bodies that use a removed catalog function or column
+  (`blocking`, one row per object); plain SQL and PL/pgSQL function bodies that name a removed
+  function (`review`: the upgrade succeeds and the call fails later); and `adminpack` and
+  `old_snapshot`, which PostgreSQL 17 no longer ships (`blocking`). Extension members are left out:
+  their scripts re-create them;
 - the build settings the target must match (always not established: only this side is visible).
 
 Database-scoped checks read only the connected database. When other connectable databases exist,

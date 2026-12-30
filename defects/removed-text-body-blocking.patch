@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2050,7 +2050,7 @@
+       FROM removed_uses_described u CROSS JOIN params p
+      WHERE p.valid
+     UNION ALL
+-    SELECT 'removed catalog functions and columns', r.signature, 'review',
++    SELECT 'removed catalog functions and columns', r.signature, 'blocking',
+            format('%s function %s names %s in its body, removed by PostgreSQL %s; the body is kept as text, so the upgrade succeeds and the function fails when that call runs; replacements: %s; current database only',
+                   r.lanname, r.signature, r.items, p.target_major, r.replacements),
+            format('scope=current_database; routine=%s language=%s mentions=%s first_removed_in=%s', r.signature, r.lanname, r.items, r.removed_in),

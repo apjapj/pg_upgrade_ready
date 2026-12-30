@@ -1,5 +1,5 @@
 EXTENSION = pg_upgrade_ready
-DATA      = pg_upgrade_ready--0.1.0.sql
+DATA      = pg_upgrade_ready--0.1.0.sql pg_upgrade_ready--0.1.0--0.2.0.sql pg_upgrade_ready--0.2.0.sql pg_upgrade_ready--0.2.0--0.3.0.sql pg_upgrade_ready--0.3.0.sql
 PGFILEDESC = "pg_upgrade_ready - a catalog pre-check before a PostgreSQL major upgrade"
 
 PG_CONFIG = pg_config

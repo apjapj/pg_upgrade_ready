@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -874,7 +874,7 @@ rows AS (
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1567,7 +1567,7 @@
             format('scope=current_database; server_major=%s target_major=%s system_composites=none_in_current_database; other_connectable_databases=0', p.cur_major, p.target_major),
             'certain', 'none', 'none', 'the check is database-scoped; no other database with datallowconn true exists in pg_database'
        FROM params p CROSS JOIN other_db od

@@ -2,7 +2,8 @@
 # check-floor.sh: the release SQL must refuse PostgreSQL 13 and older with the documented floor.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-sql=pg_upgrade_ready--0.1.0.sql
+default=$(sed -n "s/^default_version = '\(.*\)'$/\1/p" pg_upgrade_ready.control)
+sql=pg_upgrade_ready--$default.sql
 fail=0
 if grep -q "current_setting('server_version_num')::int < 140000" "$sql" \
    && grep -q "needs PostgreSQL 14 or later" "$sql"; then
