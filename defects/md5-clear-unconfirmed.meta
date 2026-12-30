@@ -1,0 +1,6 @@
+id=md5-clear-unconfirmed
+class=regression
+found=2026-12-28 family links
+fixed=0.1.0
+test=test/10_family_md5.sql
+detail=The md5 clear row needs a pg_authid read; a caller who cannot read it never gets clear.

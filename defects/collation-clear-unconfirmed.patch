@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -1157,7 +1157,7 @@ rows AS (
+            'certain', 'none', 'none', 'source side only; the target libraries row above stays not established'
+       FROM params p CROSS JOIN other_db od
+      WHERE p.valid AND od.n = 0
+-       AND NOT EXISTS (SELECT 1 FROM coll_versions v WHERE NOT v.established OR v.actual IS DISTINCT FROM v.recorded)
++       AND NOT EXISTS (SELECT 1 FROM coll_versions v WHERE v.established AND v.actual IS DISTINCT FROM v.recorded)
+     UNION ALL
+     SELECT 'collation version drift',
+            format('%s other connectable database%s', od.n, CASE WHEN od.n = 1 THEN '' ELSE 's' END),

@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -1398,7 +1398,7 @@
+            'certain', 'none', 'none', 'pg_hba.conf md5 lines are not visible here; with SCRAM verifiers they authenticate with SCRAM'
+       FROM params p
+      WHERE p.valid AND p.target_major >= 18
+-       AND NOT EXISTS (SELECT 1 FROM md5_roles)
++       AND NOT EXISTS (SELECT 1 FROM md5_roles WHERE established)
+     UNION ALL
+     SELECT 'md5 passwords', 'pg_authid', 'not established', m.reason,
+            format('scope=cluster-wide; target_major=%s pg_authid_readable=false', p.target_major),

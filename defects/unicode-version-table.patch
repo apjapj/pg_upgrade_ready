@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -492,7 +492,7 @@ db_locales AS (
+ -- The Unicode version each PostgreSQL major bundles (src/include/common/unicode_version.h); it does
+ -- not change within a major. The builtin provider and unicode_version() arrive in 17.
+ unicode_versions(major, version) AS (
+-    VALUES (17, '15.1'), (18, '16.0'), (19, '17.0')
++    VALUES (17, '15.1'), (18, '15.1'), (19, '17.0')
+ ),
+ unicode_pair AS (
+     SELECT (SELECT u.version FROM unicode_versions u WHERE u.major = p.cur_major) AS source_unicode,

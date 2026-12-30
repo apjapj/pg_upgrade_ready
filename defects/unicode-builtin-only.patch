@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -253,7 +253,7 @@
+ WITH collations(collid) AS (
+     SELECT co.oid FROM pg_catalog.pg_collation co
+      WHERE co.collprovider = 'b'
+-       AND (pg_catalog.to_jsonb(co) ->> 'colllocale') IN ('C.UTF-8', 'PG_UNICODE_FAST')
++       AND (pg_catalog.to_jsonb(co) ->> 'colllocale') IN ('C.UTF-8', 'PG_UNICODE_FAST', 'C')
+     UNION
+     SELECT 'pg_catalog.default'::pg_catalog.regcollation::oid FROM pg_catalog.pg_database d
+      WHERE d.datname = pg_catalog.current_database()

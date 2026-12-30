@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -1542,7 +1542,7 @@
+            'reads a sample of the table; for the whole cluster: vacuumdb --all --analyze-in-stages --missing-stats-only',
+            'until then the planner treats the columns as independent; plans that relied on the object can change'
+       FROM ext_stat_objects x CROSS JOIN params p
+-     WHERE p.valid AND p.target_major = 18
++     WHERE p.valid AND p.target_major = 99
+     UNION ALL
+     SELECT 'planner statistics', '*', 'clear',
+            'pg_upgrade to PostgreSQL 18 carries table and column statistics; no extended statistics object (CREATE STATISTICS), whose data it does not carry, exists in this connectable database; no other connectable database exists (datallowconn true)',

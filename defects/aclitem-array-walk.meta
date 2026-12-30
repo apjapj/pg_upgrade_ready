@@ -1,0 +1,6 @@
+id=aclitem-array-walk
+class=regression
+found=2026-12-28 stage 2 data type checks
+fixed=0.1.0
+test=test/06_data_type_checks.sql
+detail=The data type walk must follow arrays, as pg_upgrade does: an aclitem[] column, and a pg_type[] column whose element row type holds aclitem[], are findings.

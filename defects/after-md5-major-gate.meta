@@ -1,0 +1,6 @@
+id=after-md5-major-gate
+class=regression
+found=2026-12-28 after report
+fixed=0.1.0
+test=test/11_after.sql
+detail=The after report lists md5 roles only on PostgreSQL 18 or later, where md5 is deprecated.

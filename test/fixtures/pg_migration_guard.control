@@ -1,0 +1,6 @@
+# Test-only stand-in for pg_migration_guard: the two functions pg_upgrade_ready's optional family
+# link calls, with canned answers. CI installs it from test/fixtures; it is never released.
+comment = 'test stand-in for pg_migration_guard'
+default_version = '0.1.0'
+relocatable = false
+trusted = false

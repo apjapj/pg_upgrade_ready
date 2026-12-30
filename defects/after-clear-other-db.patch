@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -1621,7 +1621,7 @@
+            format('scope=current_database; server_major=%s invalid_indexes=none; other_connectable_databases=0', p.cur_major),
+            'certain', 'none', 'none', 'the check is database-scoped'
+       FROM params p CROSS JOIN other_db od
+-     WHERE od.n = 0 AND NOT EXISTS (SELECT 1 FROM invalid_indexes)
++     WHERE NOT EXISTS (SELECT 1 FROM invalid_indexes)
+     UNION ALL
+     -- md5 passwords: PostgreSQL 18 and later deprecate md5 passwords and warn when one is used.
+     SELECT 'md5 passwords', format('role %I', m.rolname), 'review',

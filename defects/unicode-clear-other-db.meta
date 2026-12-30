@@ -1,0 +1,7 @@
+id=unicode-clear-other-db
+class=regression
+found=2026-12-28 stage 2 Unicode and control-data rows
+fixed=0.1.0
+test=test/08_unicode_control.sql
+detail=The Unicode check may say clear only when no other connectable database exists.
+majors=17

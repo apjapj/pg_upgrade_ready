@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -324,7 +324,7 @@ dt_types(check_key, oid) AS (
+     SELECT 'composite'::text, t.oid
+       FROM pg_catalog.pg_type t
+       LEFT JOIN pg_catalog.pg_namespace n ON n.oid = t.typnamespace
+-     WHERE t.typtype = 'c' AND (t.oid < 16384 OR n.nspname = 'information_schema')
++     WHERE t.typtype = 'c' AND (n.nspname = 'information_schema')
+        AND (SELECT p.valid FROM params p)
+     UNION
+     SELECT * FROM (

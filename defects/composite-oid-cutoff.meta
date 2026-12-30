@@ -1,0 +1,6 @@
+id=composite-oid-cutoff
+class=regression
+found=2026-12-28 stage 2 data type checks
+fixed=0.1.0
+test=test/06_data_type_checks.sql
+detail=System-defined composite types are those with an OID below 16384 as well as information_schema types; a pg_class row column is a finding.

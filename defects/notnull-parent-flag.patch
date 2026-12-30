@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -503,7 +503,7 @@
+       JOIN pg_catalog.pg_class pc ON pc.oid = i.inhparent
+       JOIN pg_catalog.pg_namespace np ON np.oid = pc.relnamespace
+       JOIN params p ON p.valid AND p.cur_major <= 17 AND p.target_major >= 18
+-     WHERE ap.attnum > 0 AND ap.attnotnull AND NOT ac.attnotnull
++     WHERE ap.attnum > 0 AND NOT ac.attnotnull
+ ),
+ -- Installed extensions in the current database beside this cluster's available packages.
+ ext_state AS (

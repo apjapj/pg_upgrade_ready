@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.1.0.sql
++++ b/pg_upgrade_ready--0.1.0.sql
+@@ -473,7 +473,7 @@ notnull_gaps AS (
+ ext_state AS (
+     SELECT e.extname, e.extversion, a.default_version, (a.name IS NOT NULL) AS available
+       FROM pg_catalog.pg_extension e
+-      LEFT JOIN pg_catalog.pg_available_extensions a ON a.name = e.extname
++      JOIN pg_catalog.pg_available_extensions a ON a.name = e.extname
+      WHERE e.extname <> 'plpgsql'
+ ),
+ coll_versions AS (

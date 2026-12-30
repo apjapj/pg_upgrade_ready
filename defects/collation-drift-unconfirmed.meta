@@ -1,0 +1,6 @@
+id=collation-drift-unconfirmed
+class=regression
+found=2026-12-28 stage 2 extension, collation and locale checks
+fixed=0.1.0
+test=test/07_extension_collation_locale.sql
+detail=A version the library cannot report is not established, never drift.

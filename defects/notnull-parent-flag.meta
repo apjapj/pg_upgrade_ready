@@ -1,0 +1,6 @@
+id=notnull-parent-flag
+class=regression
+found=2026-12-28 stage 2 data type checks
+fixed=0.1.0
+test=test/06_data_type_checks.sql
+detail=A NOT NULL gap needs the parent column to be NOT NULL; a column nullable in both parent and child is not a finding.
