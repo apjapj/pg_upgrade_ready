@@ -1,5 +1,5 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
 @@ -298,7 +298,7 @@
         AND n.nspname NOT LIKE 'pg_toast%'
         AND n.nspname NOT LIKE 'pg_temp%'

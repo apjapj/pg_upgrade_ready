@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -324,7 +324,7 @@ dt_types(check_key, oid) AS (
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -648,7 +648,7 @@
      SELECT 'composite'::text, t.oid
        FROM pg_catalog.pg_type t
        LEFT JOIN pg_catalog.pg_namespace n ON n.oid = t.typnamespace

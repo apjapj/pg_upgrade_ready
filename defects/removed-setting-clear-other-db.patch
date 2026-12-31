@@ -1,0 +1,10 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2021,7 +2021,6 @@
+        AND NOT EXISTS (SELECT 1 FROM removed_setting_stored)
+        AND NOT EXISTS (SELECT 1 FROM removed_setting_routines)
+        AND NOT EXISTS (SELECT 1 FROM removed_setting_files)
+-       AND (od.n = 0 OR NOT EXISTS (SELECT 1 FROM removed_hit h WHERE h.kind = 'setting'))
+     UNION ALL
+     SELECT 'removed settings',
+            format('%s other connectable database%s', od.n, CASE WHEN od.n = 1 THEN '' ELSE 's' END),

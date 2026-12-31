@@ -1,0 +1,6 @@
+id=removed-setting-clear-other-db
+class=regression
+found=2026-12-30 removed items
+fixed=0.3.0
+test=test/15_removed_items.sql
+detail=Routines are per database; with other connectable databases the removed-settings check is not established, never clear.

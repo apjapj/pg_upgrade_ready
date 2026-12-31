@@ -1,0 +1,6 @@
+id=removed-target-gate
+class=regression
+found=2026-12-30 removed items
+fixed=0.3.0
+test=test/15_removed_items.sql
+detail=An item removed after the target major is not a problem for that target; target 18 must not report a setting removed in 19.

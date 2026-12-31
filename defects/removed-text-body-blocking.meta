@@ -1,0 +1,6 @@
+id=removed-text-body-blocking
+class=regression
+found=2026-12-30 removed items
+fixed=0.3.0
+test=test/15_removed_items.sql
+detail=A function body kept as text survives pg_upgrade and fails only when called, measured on 14 to 15; it is review, not blocking.

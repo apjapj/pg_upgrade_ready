@@ -1,0 +1,6 @@
+id=attver-clear-other-db
+class=regression
+found=2026-12-30 column options
+fixed=0.2.0
+test=test/14_column_options.sql
+detail=A catalog function sees only the current database; with other connectable databases the column-options check is not established, never clear.

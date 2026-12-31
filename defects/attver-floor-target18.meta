@@ -1,0 +1,6 @@
+id=attver-floor-target18
+class=regression
+found=2026-12-30 column options
+fixed=0.2.0
+test=test/14_column_options.sql
+detail=The first PostgreSQL 18 release that accepts pg_attver is 18.7; 18.6 rejects it (measured with pg_upgrade 17.12 to 18.6).

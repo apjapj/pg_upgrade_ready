@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# check-upgrade.sh: prove the v0.1 upgrade state.
+# check-upgrade.sh: prove the upgrade path of pg_upgrade_ready.
 #
-# v0.1.0 is the only released version of pg_upgrade_ready. There is no older installable version and no
-# update script, so the only upgrade path is the no-op from 0.1.0 to 0.1.0. This script proves that:
-#   * pg_extension_update_paths() offers no path from a different source version;
-#   * CREATE EXTENSION (default) and CREATE EXTENSION VERSION '0.1.0' plus ALTER EXTENSION UPDATE
-#     leave the same extension version and the same member-object fingerprint.
+# Every released version has an update script to the default version. For each source version
+# that pg_extension_update_paths() offers, this script proves that CREATE EXTENSION VERSION
+# '<source>' plus ALTER EXTENSION UPDATE leaves the same extension version and the same member-object
+# fingerprint (members, routine definitions, ACLs and comments) as a fresh CREATE EXTENSION. It
+# also proves that CREATE EXTENSION VERSION '<default>' plus ALTER EXTENSION UPDATE is a no-op.
 #
-# It uses two uniquely named scratch databases and removes exactly those two, by name, on exit. It
-# never drops a database by pattern and never prunes. Needs a role that can CREATE DATABASE.
+# It uses uniquely named scratch databases and removes exactly those, by name, on exit. It never
+# drops a database by pattern and never prunes. Needs a role that can CREATE DATABASE.
 #
 # Usage: ./scripts/check-upgrade.sh
 #        PSQL=/path/to/psql ./scripts/check-upgrade.sh
@@ -19,11 +19,11 @@ EXT=pg_upgrade_ready
 PSQL=${PSQL:-psql}
 PSQL_BASE=("$PSQL" -X -q -v ON_ERROR_STOP=1 -At)
 fresh="upgrade_ready_upgrade_fresh_$$"
-update="upgrade_ready_upgrade_update_$$"
+updates=()
 work=$(mktemp -d)
 cleanup() {
     dropdb --if-exists "$fresh" >/dev/null 2>&1 || true
-    dropdb --if-exists "$update" >/dev/null 2>&1 || true
+    for d in "${updates[@]}"; do dropdb --if-exists "$d" >/dev/null 2>&1 || true; done
     rm -rf "$work"
 }
 trap cleanup EXIT
@@ -32,13 +32,14 @@ default=$("${PSQL_BASE[@]}" -d postgres -c \
     "SELECT default_version FROM pg_available_extensions WHERE name = '$EXT'")
 [ -n "$default" ] || { echo "check-upgrade: $EXT is not installed on this server" >&2; exit 2; }
 
-paths=$("${PSQL_BASE[@]}" -d postgres -c \
-    "SELECT count(*) FROM pg_extension_update_paths('$EXT') WHERE source <> target")
-echo "available $EXT $default; upgrade paths from another version: $paths"
-[ "$paths" = "0" ] || {
-    echo "check-upgrade: this release has an upgrade path; extend this check to exercise it" >&2
-    exit 2
-}
+sources=$("${PSQL_BASE[@]}" -d postgres -c \
+    "SELECT source FROM pg_extension_update_paths('$EXT') WHERE target = '$default' AND source <> target AND path IS NOT NULL ORDER BY source")
+echo "available $EXT $default; update paths to it from: ${sources:-none}"
+# 0.1.0 is the first public release; every later default version must be reachable from it.
+if [ "$default" != "0.1.0" ] && ! printf '%s\n' $sources | grep -qx '0.1.0'; then
+    echo "check-upgrade: no update path from the released 0.1.0 to $default" >&2
+    exit 1
+fi
 
 fingerprint_sql='
 WITH ext AS (SELECT oid FROM pg_extension WHERE extname = $$pg_upgrade_ready$$),
@@ -63,23 +64,28 @@ fingerprint() {
 
 createdb "$fresh"
 "${PSQL_BASE[@]}" -d "$fresh" -c "CREATE EXTENSION $EXT"
-createdb "$update"
-"${PSQL_BASE[@]}" -d "$update" -c "CREATE EXTENSION $EXT VERSION '$default'" \
-    -c "ALTER EXTENSION $EXT UPDATE"
-
 fresh_version=$("${PSQL_BASE[@]}" -d "$fresh" -c \
     "SELECT extversion FROM pg_extension WHERE extname = '$EXT'")
-update_version=$("${PSQL_BASE[@]}" -d "$update" -c \
-    "SELECT extversion FROM pg_extension WHERE extname = '$EXT'")
 [ "$fresh_version" = "$default" ] || { echo "check-upgrade: fresh version $fresh_version != $default" >&2; exit 1; }
-[ "$update_version" = "$default" ] || { echo "check-upgrade: updated version $update_version != $default" >&2; exit 1; }
-
 fingerprint "$fresh" > "$work/fresh.fingerprint"
-fingerprint "$update" > "$work/update.fingerprint"
-if diff -u --label "fresh $default" --label "explicit $default + ALTER EXTENSION UPDATE" \
-        "$work/fresh.fingerprint" "$work/update.fingerprint"; then
-    echo "ok    fresh $default and explicit $default + ALTER EXTENSION UPDATE have identical members"
-else
-    echo "FAIL  the two $default installations differ" >&2
-    exit 1
-fi
+
+n=0
+for source in "$default" $sources; do
+    n=$((n + 1))
+    db="upgrade_ready_upgrade_update_$$_$n"
+    updates+=("$db")
+    createdb "$db"
+    "${PSQL_BASE[@]}" -d "$db" -c "CREATE EXTENSION $EXT VERSION '$source'" \
+        -c "ALTER EXTENSION $EXT UPDATE"
+    got=$("${PSQL_BASE[@]}" -d "$db" -c \
+        "SELECT extversion FROM pg_extension WHERE extname = '$EXT'")
+    [ "$got" = "$default" ] || { echo "check-upgrade: $source updated to $got, not $default" >&2; exit 1; }
+    fingerprint "$db" > "$work/update-$n.fingerprint"
+    if diff -u --label "fresh $default" --label "$source + ALTER EXTENSION UPDATE" \
+            "$work/fresh.fingerprint" "$work/update-$n.fingerprint"; then
+        echo "ok    fresh $default and $source + ALTER EXTENSION UPDATE have identical members"
+    else
+        echo "FAIL  $source + ALTER EXTENSION UPDATE differs from a fresh $default" >&2
+        exit 1
+    fi
+done

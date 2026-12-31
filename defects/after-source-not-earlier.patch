@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -1488,7 +1488,7 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -2184,7 +2184,7 @@
             p_source_major AS source_major,
             (p_source_major IS NOT NULL
              AND p_source_major >= 9

@@ -1,0 +1,6 @@
+id=attver-view-counted
+class=regression
+found=2026-12-30 column options
+fixed=0.2.0
+test=test/14_column_options.sql
+detail=pg_attver on a view or composite type is never restored by pg_upgrade (measured); counting those relation kinds reports a failure that cannot happen.

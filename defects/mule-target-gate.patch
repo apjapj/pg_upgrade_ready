@@ -1,6 +1,6 @@
---- a/pg_upgrade_ready--0.1.0.sql
-+++ b/pg_upgrade_ready--0.1.0.sql
-@@ -1183,7 +1183,7 @@ rows AS (
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -1761,7 +1761,7 @@
             'a dump and restore of the database, with an encoding conversion',
             'characters without a UTF8 mapping need a decision before the restore'
        FROM db_locales l CROSS JOIN params p

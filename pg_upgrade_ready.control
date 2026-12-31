@@ -1,7 +1,7 @@
 # pg_upgrade_ready extension
 # Pure SQL, PostgreSQL 14 and later. No shared library, no restart, no
-# shared_preload_libraries. Stage 1 installs no check logic.
-comment = 'Pure SQL catalog pre-check before a PostgreSQL major upgrade; PostgreSQL 14 and later'
-default_version = '0.1.0'
+# shared_preload_libraries.
+comment = 'What will break when I upgrade?'
+default_version = '0.3.0'
 relocatable = false
 trusted = false

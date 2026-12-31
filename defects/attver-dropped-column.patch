@@ -1,0 +1,11 @@
+--- a/pg_upgrade_ready--0.3.0.sql
++++ b/pg_upgrade_ready--0.3.0.sql
+@@ -855,7 +855,7 @@
+       FROM pg_catalog.pg_attribute a
+       JOIN pg_catalog.pg_class c ON c.oid = a.attrelid
+       JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+-     WHERE a.attnum > 0 AND NOT a.attisdropped
++     WHERE a.attnum > 0
+        AND a.attoptions IS NOT NULL
+        AND c.relkind IN ('r', 'p', 'm', 'f')
+        AND n.nspname NOT IN ('pg_catalog', 'information_schema')
